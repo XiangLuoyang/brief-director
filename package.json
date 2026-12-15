@@ -1,0 +1,15 @@
+{
+  "name": "brief-director",
+  "version": "1.0.0",
+  "license": "GPL-3.0-only",
+  "private": false,
+  "type": "module",
+  "description": "Zero-visual upstream Agent Skill for auditing raw materials, sharpening a single narrative spine with the presenter, allocating 60/25/15 visual weight, and compiling high-constraint render prompts.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "install:local": "node scripts/install-local.mjs",
+    "test": "node scripts/verify.mjs"
+  }
+}
