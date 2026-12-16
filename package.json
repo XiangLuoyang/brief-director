@@ -4,7 +4,7 @@
   "license": "GPL-3.0-only",
   "private": false,
   "type": "module",
-  "description": "Zero-visual upstream Agent Skill for auditing raw materials, sharpening a single narrative spine with the presenter, allocating 60/25/15 visual weight, and compiling high-constraint render prompts.",
+  "description": "Audit evidence, test strategic assumptions and plan executive briefs, strategy reviews and annual business plans before rendering.",
   "engines": {
     "node": ">=18.0.0"
   },

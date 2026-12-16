@@ -1,52 +1,49 @@
 ---
 name: brief-director
-description: Audit raw multi-source materials, co-sharpen the single narrative spine with the presenter through sparring questions, allocate 60/25/15 visual weight, and compile a high-constraint Render Prompt for downstream visual/infographic engines (such as infograph-master) or executive decks. Never write HTML, SVG, or visual code.
+description: Audit source material and co-design executive briefings, strategy reviews and annual business plans (年度 BP). Use for 专题汇报、区域规划、经营复盘, testing assumptions, shaping chapter or slide arguments, and preparing a text-only Render Prompt. Skip pure chart production and monitoring dashboards.
 ---
-# Brief Director — 上游审材料与定主轴导演（零视觉 / 零代码）
+# Brief Director · 汇报导演
 
-**Core Rule**: Separate **epistemic judgment (thinking, auditing, cutting)** from **visual compilation (rendering)**. Never write HTML, SVG, CSS, or chart JSON inside this skill. Premature visual polish creates a fluency illusion that hides weak logic and strips away the presenter's judgment.
+交付可追溯的判断和纯文本汇报设计。视觉制作交给下游，不写 HTML、SVG、CSS 或图表代码。按用户要求的终点交付，只要审计或大纲时就停在那里。用汇报人的语言交流。
 
-Load `references/framework-audits.md` when the presenter uses management/strategy frameworks (五看三定, GROW, SWOT, 区域渠道规划, 述职复盘) or when compiling the Step 4 Render Prompt.
+## 0 判断本次会议的决策范围
 
-## When to Use vs. Skip
+先结合任务和原件说明受众、需要决定什么、哪些承诺必须一起成立。按决策依赖选路径，页数、材料量、标题和会议时长只影响讲述深度。读完材料后复核选择。
 
-- **Use `brief-director` first** whenever raw documents, spreadsheets, PDFs, or meeting transcripts arrive for an executive/strategy/channel briefing, or when the presenter feels *"材料很多但抓不住重点 / 看板样式丰富但合不上汇报逻辑"*.
-- **Skip** only when the user already has a single locked chart spec or pure monitoring KPI layout (go straight to your visual renderer such as `infograph-master`).
+- **专题决策**。一个可独立判断的问题，例如只审批年度 BP 中的一项渠道投入。走短流程，审材料 → 确认判断 → 单主轴与视觉权重 → 按需交接。跳过完整规划分析。
+- **战略规划**。多项选择相互影响，例如市场组合、产品与渠道如何配合。保留并行命题，比较组合、取舍和依赖。
+- **综合经营**。需要共同承诺目标、路径、资源与兑现条件，例如完整年度 BP。即使会议只有一个批准动作，也检查整套计划。
 
-## Four-Step Protocol (With Mandatory Human Gate)
+后两类先读 [规划与经营审计](references/planning.md)。范围不清时保留可能改变决策的分支，在首次讨论中澄清。使用五看三定、GROW、SWOT 等框架时读 [框架审计与交接](references/framework-audits.md)。
 
-### Step 1 — Material Audit (通读原件与冷酷体检)
+## 1 通读与审计
 
-Read every supplied raw source file completely before summarizing (never rely on third-hand summaries alone). Output a crisp, unvarnished audit in plain text:
-1. **真子弹 (Load-Bearing Signals)**: Hard facts (`R0`), unit-economics mechanics (`R1`), and concrete touchpoints that directly serve the presenter's actual context.
-2. **重度干扰噪音 (Cut Candidates)**: Material that belongs to a broader industry report rather than this decision (e.g., unrelated regions, legacy categories, generic macro indexes). Recommend **explicit removal** from the main stage.
-3. **硬缺口与失配风险 (Missing Inputs)**: Missing internal baselines, margins, regulations, or markets. Never invent "helpful micro-experiments" or fake targets to fill empty cells—state missing gaps bluntly.
+通读所有提供的原件，标明无法读取的部分和影响。关键判断给出来源定位、期间、单位及口径。沿用用户已有标记，否则区分 R0 原始事实、R1 有依据的推导或经营机制、R2 假设或情景。保留推导过程和反证，区分目标、预测、实绩。不得编造数据、试点、责任人或批准状态。
 
-### Step 2 — Interactive Sparring (对话定主轴 — 必须停下等汇报人拍板)
+先列决策所需问题，再给出有用信号、矛盾和缺口。规划与经营场景先完成覆盖与假设检查。随后按用途分层：
 
-**STOP here before writing any final outline or Render Prompt** (unless the presenter already locked all choices in advance). Ask **2–4 sharp decision questions** covering:
-1. **唯一主轴选择**: Propose 2–3 mutually exclusive strategic theses grounded in Step 1's real asymmetry (never generic summaries).
-2. **狠心砍材确认**: Ask explicitly whether the identified noise modules can be completely deleted from the main report.
-3. **会议拍板动作**: Clarify the 1–2 exact decisions, approvals, or alignment items the audience must walk away with.
-4. **呈现深浅边界**: Confirm whether the presenter wants a single-flow / shallow-spotlight executive brief (zero nested drawers or multi-tab mazes) vs. an interactive multi-view workbench.
+- 核心论证进入主讲。会改变取舍的反证、缺口和前提紧邻相关结论。
+- 必要支撑可压缩，保留因果链和可行性依据。
+- 备查材料进入有索引的附录，注明它能回答什么追问。
+- 无关或重复内容列为候选删除项并说明理由。仅明确确认删除的内容进入排除清单。
 
-### Step 3 — Naked Spine & 60/25/15 Weight Choreography (锁裸叙事主轴 + 调视觉权重)
+## 2 与汇报人确认判断
 
-Once the presenter answers Step 2, output the plain-text **Naked Spine** ordered strictly by the presenter's **argument causality** (never re-sorted by rendering chart types), paired with a **Visual Weight Budget**:
+先给简短审计和建议，再集中提出通常 2–4 个会改变方案的问题，已明确的选择不重问。
 
-- **Avoid Two Opposite Traps**:
-  - *Trap A (Encyclopedia / Box-Filling)*: Dumping every framework box (all 8 of 五看三定, all markets) with equal visual weight and defensive caveats everywhere.
-  - *Trap B (Word-Report Reduction)*: Banning charts and flattening everything into plain prose and plain HTML tables ("低调却没有奢华").
-- **Apply `60 / 25 / 15` Weight Allocation**:
-  - **60% Hero Visual Stage (主视觉舞台 — 低调中的奢华)**: Pick **1** (at most 2) decisive relationship that plain text/tables cannot convey clearly; require the downstream renderer to craft a bespoke high-density visual centerpiece (e.g., strategic topology map, dual-rail value anatomy, mechanism cutaway, or single-layer spotlight focus).
-  - **25% Supporting Proof (辅证)**: Compact analytical chart(s) directly backing the opening cut.
-  - **15% Quiet Floor (静默基座)**: Deliberately stepped-back typography, whitespace, missing-baseline redlines, and `R0/R1/R2` boundaries that let the Hero Stage breathe.
-- **Exclusion Blacklist (砍除清单)**: List every cut topic explicitly so downstream rendering cannot sneak them back in.
+- 专题围绕关键分歧提出有依据的备选判断，确实互斥时再要求选择。确认本次拍板动作、删减及讲述深度。
+- 规划与经营确认总问题、必须并存的承诺、真正冲突的取舍和关键假设。说明哪些证据会改变建议。区分本次审批、已有承诺与后续待定事项，不限制决策数量。
 
-### Step 4 — Compile Render Prompt (生成高约束渲染指令)
+有待拍板的判断时，在最终大纲前停下等待。用户已锁定选择、授权代拟或要求直接出稿时继续，显式标注未决条件，不能把代拟当成已批准。
 
-Translate the confirmed Step 3 Naked Spine + Weight Budget into a self-contained, high-constraint **Render Prompt** (see `references/framework-audits.md` template) for `infograph-master` or any downstream presentation builder:
-1. **Bypass free-form re-shuffling** (treat the prompt as a locked, unambiguous spec).
-2. **Preserve exact narrative sequence** and headline assertions.
-3. **Honor the `60/25/15` visual weight allocation** (invest craft & bespoke SVG/interaction in the Hero Stage; keep Quiet Floor purely typographic; ban multi-layer drawers/tab mazes unless explicitly requested).
-4. **Keep `R0 / R1 / R2` honest** without letting defensive disclaimers drown the primary argument.
+## 3 组织叙事与复核
+
+按论证因果安排 Naked Spine（纯文本叙事骨架）。专题给出判断、决定性证据、限制与行动。规划与经营按规划参考文件建立总论、章节及逐页骨架，逐项回查承诺。按用户要求可用段落或章节代替页。
+
+换到决策者视角复核。只读标题能否走完推导？证据能支撑标题的力度吗？最强反对意见会改变什么？修正跳步和过度断言。复杂汇报在交接前展示复核后的骨架和关键未决项，请汇报人确认结构。已确认、授权代拟或要求直接交付时跳过相应等待。
+
+## 4 分配视觉权重并交接
+
+专题默认全篇 60/25/15，主视觉集中解释一项关键关系（必要时两项），辅证支撑判断，低权重区仅放不改变决策的说明。复杂汇报按决策影响、争议和解释难度分配章节篇幅，60/25/15 仅可按需用于局部。不给每章机械配图，也不把关键约束降为脚注。
+
+生成 Render Prompt 前读 [框架审计与交接](references/framework-audits.md)，按场景编译可独立使用的文本指令。

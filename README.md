@@ -1,53 +1,25 @@
 # brief-director
 
-**An upstream, zero-visual Agent Skill for auditing messy source materials, co-sharpening a single narrative spine with the presenter, and compiling `60/25/15` weight-choreographed render prompts.**
+从原始材料到高管汇报的纯文本设计。审查证据、检验战略假设，与汇报人确认关键判断，再把叙事骨架和视觉要求交给制作工具。
 
-**先审材料、定主轴、调权重，再出图。** 一个刻意“不写 HTML、不画图”的上游汇报导演 Skill，专门解决 AI 做汇报看板时“样式丰富却抓不住重点、把汇报逻辑拆散、用精致排版替你跳过思考”的通病。
+## 选择工作方式
 
----
+按本次会议需要共同决定的事项选择。可直接用自然语言说明任务。
 
-## Why `brief-director` Exists / 为什么要把“定主轴”独立出来？
+| 示例请求 | 工作方式 | 重点 |
+|---|---|---|
+| 从年度 BP 中只抽出渠道预算申请，准备专题汇报 | 专题决策 | 单主轴，默认全篇 60/25/15 |
+| 比较几个市场的进入顺序和产品组合 | 战略规划 | 并行选择、依赖关系、资源取舍 |
+| 用五分钟讲清年度 BP，供董事会整体审批 | 综合经营 | 核对目标、收益、资源与执行，摘要保留关键冲突 |
 
-When you hand raw spreadsheets, PDFs, and meeting notes straight to a visual/dashboard generator, two failure modes happen:
+## 从材料到交付
 
-1. **Premature Visual Synthesis (过早视觉化反噬判断)**  
-   AI turns every mismatched report and empty framework cell (五看三定, SWOT, GROW, 9-country matrices) into sleek interactive cards and caveats. The dashboard looks complete, yet the presenter loses the core decision thread.
-2. **The Subtraction Trap vs. Weight Choreography (纯减法 ≠ 克制，调权重才是“低调奢华”)**  
-   Merely banning charts turns a presentation into a plain Word document ("低调却没有奢华"). True executive craft comes from **allocating visual weight (`60% / 25% / 15%`)**: silence background caveats and baseline checklists on a quiet floor so the downstream visual engine (such as [Infograph](https://github.com/XiangLuoyang/Infograph)) can pour 60% of its craft into one unmistakable **Hero Visual Stage**.
+1. 通读原件，区分事实、推导和假设。复杂任务先检查问题覆盖和反证，再区分主讲、必要支撑、备查与删除。
+2. 与汇报人确认会改变决策的判断。专题围绕一个问题，复杂汇报保留多个相互关联的命题。
+3. 编排标题和证据，从决策者视角复核。复杂任务在交接前确认章节或逐页骨架。若要求直接出稿，保留未决条件。
+4. 按需生成 Render Prompt，交给 [Infograph](https://github.com/XiangLuoyang/Infograph) 或演示文稿制作工具。复杂汇报按章节需要分配篇幅，60/25/15 可用于局部。
 
----
-
-## Four-Step Protocol / 四步工作流
-
-1. **Step 1 — Material Audit (通读原件体检)**  
-   Reads all raw sources end-to-end and splits material into **Load-Bearing Signals (真子弹)**, **Cut Candidates (重度噪音)**, and **Missing Inputs (硬缺口)** without fabricating filler.
-2. **Step 2 — Interactive Sparring (对话定主轴 — 强制暂停门禁)**  
-   Stops before writing any final brief and asks **2–4 sharp decision questions** so the presenter—not the AI—chooses the single thesis, confirms what to cut, and locks 1–2 meeting decisions.
-3. **Step 3 — Naked Spine & `60/25/15` Weight Choreography (锁裸叙事 + 调视觉权重)**  
-   - **60% Hero Visual Stage**: One decisive relationship worthy of bespoke infographic craft / spatial topology / single-layer spotlight.
-   - **25% Supporting Proof**: Compact analytical chart(s) backing the opening thesis.
-   - **15% Quiet Floor**: Restrained typographic redlines, missing-data checklists, and `R0/R1/R2` boundaries.
-   - **Exclusion Blacklist**: Explicit list of cut topics banned from sneaking back into drawers or footnotes.
-4. **Step 4 — Compile Render Prompt (生成高约束渲染指令)**  
-   Outputs a copy-pasteable Render Prompt for `infograph-master` or any downstream slide/report engine (`references/framework-audits.md`).
-
----
-
-## Repository Layout
-
-```text
-brief-director/
-├── SKILL.md                        # Core 4-step zero-visual director protocol
-├── references/
-│   └── framework-audits.md         # Anti-box-filling rules (五看三定 / GROW / SWOT) & Render Prompt template
-├── scripts/
-│   ├── install-local.mjs           # Symlinks brief-director across local agent harnesses
-│   └── verify.mjs                  # Skill discovery & metadata smoke test
-├── package.json
-└── LICENSE
-```
-
----
+详见 [主流程](SKILL.md)、[规划与经营审计](references/planning.md) 和 [框架审计与交接](references/framework-audits.md)。
 
 ## Install Locally / 本地安装
 
@@ -59,13 +31,6 @@ npm run install:local
 ```
 
 `npm run install:local` links `brief-director` into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills` (and detects local Antigravity T3 config directories if present).
-
----
-
-## Pair with Downstream Visual Engines
-
-- **With [Infograph](https://github.com/XiangLuoyang/Infograph)**: Run `brief-director` first to audit materials and lock your Render Prompt, then hand that prompt to `infograph-master` (which skips Phase 0 M1–M5 re-shuffling when given a locked `brief-director` spec).
-- **With Slides / Docs**: Paste Step 3 (Naked Spine + Exclusion Blacklist) directly into your deck outline before designing any slide.
 
 ---
 
