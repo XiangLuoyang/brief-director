@@ -1,87 +1,85 @@
-# Management Framework Audits, Weight Choreography & Handoff Templates
+# Management Framework Audits, Priority Rules & Narrative Brief Templates
 
-Load this reference during Step 0–4 of `brief-director` to prevent framework box-filling, select `Mode S` vs. `Mode P`, and compile the downstream Render Prompt.
+Load this reference during Step 0–4 of `brief-director` to prevent framework box-filling, select `Mode S` vs. `Mode P`, and compile an aesthetic-free Narrative Brief.
+
+**Non-Interference Principle**: `brief-director` owns **argument order, epistemic priority (`P0/P1/P2`), factual boundaries (`R0/R1/R2`), and exclusion cuts**. It must **never** prescribe visual themes, chart encodings, SVG specs, pixel widths, layout ratios, or HTML/CSS patterns—leave 100% of aesthetic judgment and visual craft to the downstream visual engine (`infograph-master`).
 
 ## 1. Framework Hygiene Rules (Anti-Box-Filling)
 
 | Framework | Mode | Common AI Failure Mode | Required `brief-director` Correction |
 |---|---|---|---|
-| **年度 BP / AOP** | **Mode P** | Either over-narrowing into 1 product line (cutting baseline cash cows), or slapping raw 2,000-word audit tables under a cockpit and letting raw gap magnitude hijack the headline. | Partition into **Growth Engines / Baseline Ledger / Noise**. Lock explicit **default ranking metric** (gap vs. GP vs. risk), enforce `Total = Sum(parts)` invariants, pair spatial matrix + true-SVG time peak, and fold verbose governance tables into `<details>`. |
-| **五看三定** | **Mode S / P** | Turning "五看 + 三定" into 7–8 equal-sized interactive tabs filled with generic macro tables and "待录入" placeholders. | Treat 五看三定 as a **convergent funnel** (`Mode S`) or **portfolio matrix** (`Mode P`), not 8 equal boxes. Compress weak background "看" into 1 calibration block; surface missing "看自己" as a compact baseline redline. |
-| **GROW** | **Mode S** | Listing equal bullets under G / R / O / W with no tension between Goal and Reality. | Anchor visual weight on the **Goal–Reality gap** and the **trade-off among Options**; compress Will into 1 crisp decision bar. |
-| **SWOT** | **Mode S** | Four symmetric 2×2 boxes with 4 generic bullets each and no strategic synthesis. | Never stop at a 4-box inventory. Force the presenter to pick the **1–2 active intersections (SO / ST / WO / WT)** driving action; demote inactive factors to footnote or cut. |
-| **渠道 / 区域规划** | **Mode S / P** | Giving every country/region an identical card and inventing plausible-sounding pilot ideas for markets lacking data. | Group markets by **channel role / strategic tier** (`Mode S`) or keep an honest `9×N` reconciled ledger (`Mode P`). Leave data-less cells explicitly blank (`待核实 / 暂留白`). |
-| **项目复盘 / 述职** | **Mode S** | Chronological activity log ("did A, did B, did C") disguised as insight. | Re-order around **Hypothesis vs. Actual Delta → Root Constraint → Next Resource Reallocation**. |
+| **年度 BP / AOP** | **Mode P** | Either over-narrowing into 1 product line (cutting baseline cash cows), or burying the executive decision beneath raw 2,000-word audit logs and letting synthetic placeholder gaps hijack the headline. | Partition into **Growth Engines (`P0`) / Baseline Ledger (`P2`) / Noise (Cut)**. Lock explicit **default ranking criterion** (gap vs. GP vs. risk), enforce `Total = Sum(parts)` invariants, highlight key portfolio trade-offs and time-horizon peaks (`P0`), and condense verbose audit trails. |
+| **五看三定** | **Mode S / P** | Turning "五看 + 三定" into 7–8 equal-importance sections filled with generic macro filler and "待录入" placeholders. | Treat 五看三定 as a **convergent causal funnel** (`Mode S`) or **resource-allocation portfolio** (`Mode P`), not 8 equal boxes. Compress weak background "看" into 1 calibration note (`P2`); surface missing "看自己" explicitly as an epistemic boundary. |
+| **GROW** | **Mode S** | Listing equal bullets under G / R / O / W with no tension between Goal and Reality. | Place `P0` focus on the **Goal–Reality contradiction** and the **trade-off among Options**; keep Will concise as the concrete meeting decision (`P1`). |
+| **SWOT** | **Mode S** | Four symmetric 2×2 quadrants with 4 generic bullets each and no strategic synthesis. | Never stop at a 4-box inventory. Force the presenter to lock the **1–2 active intersections (SO / ST / WO / WT)** driving action (`P0`); demote inactive factors to `P2` or cut them. |
+| **渠道 / 区域规划** | **Mode S / P** | Treating every country/region with identical narrative priority and inventing plausible-sounding pilot ideas for markets lacking data. | Group markets by **channel role / strategic tier** (`Mode S`) or keep an honest reconciled portfolio ledger (`Mode P`). Leave data-less cells explicitly blank (`待核实 / 暂留白`). |
+| **项目复盘 / 述职** | **Mode S** | Chronological activity log ("did A, did B, did C") disguised as insight. | Re-order around **Hypothesis vs. Actual Delta (`P0`) → Root Constraint (`P1`) → Next Resource Reallocation (`P1`)**. |
 
-## 2. Weight Choreography Checklist ("低调奢华" vs. "Word 报告" vs. "百科迷宫")
+## 2. Narrative Hygiene Checklist (Before Compiling Step 4)
 
-Before locking Step 3, run this 4-point check:
-1. **Hero Stage Test**: In `Mode S`, is there ONE clear `60%` visual centerpiece that Word/PPT tables cannot easily express? In `Mode P`, do the **Spatial Portfolio Matrix** and **Time-Horizon Resource/Cash Peak** carry the primary visual weight cleanly without competing with raw text walls?
-2. **Noise Silence & Anti-Collapse Test**: Are raw audit logs, verbose country-by-country due-diligence matrices, and `R0/R1/R2` boundaries compressed or tucked inside `<details>` so the Quiet Floor (`15%`) stays calm on both desktop and `390px` mobile?
-3. **Metric Hierarchy Test (`Mode P`)**: Is the opening headline driven by the presenter's chosen decision criterion rather than blindly sorting by the largest synthetic gap?
-4. **Single-Layer Restraint & Token Hygiene**: Is every essential verdict readable **before clicking anything**? Does the downstream Render Prompt instruct custom shared-state shells to consume `--ig-*` tokens (`<!-- @theme -->` at top of `<head>`) and pass `--no-interact` when not using `IgInteract` hooks?
+Before locking Step 3, verify four epistemic checks (without making visual prescriptions):
+1. **Single Focal Question (`P0` Clarity)**: Can an executive state the primary contradiction (`Mode S`) or portfolio shift + peak bottleneck (`Mode P`) in one sentence?
+2. **Causality Over Tooling**: Are sections ordered strictly by business/decision causality rather than sorted by data format or source document order?
+3. **Metric Hierarchy & Invariants (`Mode P`)**: Does the headline follow the presenter's confirmed ranking metric rather than an unverified synthetic gap, and do all totals reconcile (`Total = Sum(parts)`)?
+4. **Honest Boundaries Without Drowning the Story**: Are `R0` verified facts, `R1` derived estimates, `R2` unverified gaps, and metric denominators clearly declared in `P2` without overpowering `P0`?
 
-## 3. High-Constraint Render Prompt Templates
+## 3. Aesthetic-Free Narrative Brief Templates
 
-### Template A — `Mode S`（专题决策 / 单主轴一页简报）
+### Template A — `Mode S`（专题决策 / 单主轴简报）
 
 ```text
-请根据以下【Mode S｜已锁死叙事主轴与 60/25/15 视觉权重预算】生成单文件离线 HTML 汇报（跳过 Phase 0 自由拆解重排，不要按渲染模态打散顺序，不要恢复多级 Tab 或滑出式抽屉）。
+请根据以下【Mode S｜已锁定叙事主轴与信息主次】生成汇报展示（保留下列叙事顺序、结论口径与事实边界；视觉风格、版式结构、图表/拓扑选型与交互形式完全交由视觉引擎自主发挥，不局限呈现手法）。
 
-【汇报定位与审美基调】
-- 受众与场景：<例如：向区域业务与渠道管理层作决策汇报，一滑到底可投影讲解>
-- 视觉世界与克制准则：选用 `<tufte-unigrid | ft-editorial | braun-instrument>` 出版物级克制风格；全页遵循 **60% 主视觉舞台 + 25% 辅证 + 15% 静默基座** 配比——既不做均等卡片墙，也不退化成 Word 表格排版。
-- 交互原则：首屏与全页核心结论必须静态可读；仅允许单层 Spotlight 聚焦或轻量 R2 参数试算，严禁隐藏核心内容或嵌套多层下钻。
+【受众与会议决策目标】
+- 受众与场景：<例如：面向区域与渠道管理层的立项决策汇报>
+- 本次会议必须拍板的 1–2 件事：<明确审批项>
 
-【页眉总论断（Verdict-First）】
-- 标题：<一句话主标题 + 副标题>
-- 核心论断：<1–2 句结论>
-- 会议拍板摘要条：<最多 2–3 条本次会议要批准的事项>
+【总论断（Verdict-First）】
+- 主标题与核心论断：<1–2 句结论>
 
-【章节结构与视觉权重分配】
-1. [25% 辅证] <板块 01 标题与核心断言>
-   - 文字要点（严控字数）：<...>
-   - 视觉形式：<紧凑精确 SVG 图表，如非零基线斜率图 / 双轨价值解剖图 + R2 试算>
-   - 边界标注：<例如剥离声明>
+【叙事主轴与信息主次（按因果顺序锁死，仅标明重要级 P0/P1/P2）】
+1. [P1 · 关键因果铺垫] <章节标题与核心断言>
+   - 核心事实与推导：<提炼要点与 R0/R1 硬数据，保留真实因果>
+   - 口径边界：<例如适用范围/剔除项声明>
 
-2. [60% 主视觉舞台 — 低调中的奢华] <核心决策舞台标题>
-   - 定制信息图规格：<空间坐标轴 / 梯队分区 / 警示编码 / 单层 Spotlight 对齐清单>
-   - 要求：全部文字与图形在桌面端与移动端零遮挡、零溢出，通过严格对比度与视觉巡检。
+2. [P0 · 全场唯一核心焦点] <最核心矛盾 / 决策机制标题>
+   - 核心机制断言：<讲透结构性差异、价值解剖或分层排序依据>
+   - 硬约束与梯队事实：<精确列出已核实数值与关键分界线；如定性对比无量化依据，仅声明“禁止虚构分值/伪造排名”，不限制具体视觉隐喻或图解表达>
 
-3. [15% 静默基座] <缺口红线 / 执行前提>
-   - 视觉形式：纯排版极简多栏清单 + 页脚 `R0 / R1 / R2` 口径声明。
+3. [P2 · 基线与红线边界] <缺失前提 / 执行前先决条件>
+   - 缺口清单与 `R0 / R1 / R2` 口径声明：<标明待补基线，不编造填充>
 
-【强制砍除黑名单（严禁写入正文、附注或抽屉）】
+【强制砍除黑名单（严禁引入正文、注释或扩展区）】
 - ❌ <Step 3 确认删掉的噪音项>
 ```
 
 ### Template B — `Mode P`（年度 BP / 多线多区经营盘子）
 
 ```text
-请根据以下【Mode P｜年度经营盘子主轴与分幕权重预算】生成单文件离线 HTML 经营评审看板（跳过 Phase 0 自由拆解，严格保持下列 4 幕结构与口径勾稽，禁止生吞超长 Markdown 审计表压垮版面）。
+请根据以下【Mode P｜年度经营盘子叙事主轴与口径契约】生成经营评审看板（保留下列分幕因果、全盘账本与口径不变式；视觉主题、信息图隐喻、图表编码、布局节奏与交互设计完全交由视觉引擎自主决定）。
 
-【汇报定位与工程卫生】
+【受众、场景与数据定性】
 - 受众与场景：<例如：2027 年度 BP 联审（区域管理层 / 产品线 / 财务）>
-- 视觉世界与工程规范：选用 `<tufte-unigrid | ft-editorial>` 统一视觉世界；若使用共享状态自定义交互壳，必须在 `<head>` 顶部放 `<!-- @theme -->` 并直接消费 `--ig-*` 字体与色板令牌，不重复定义冲突字体；未使用 `data-ig-entity`/`.ig-hit` 时传递 `--no-interact`。
+- 数据性质声明：<例如“模拟演练数据 · 未审批”，须在醒目位置如实标注>
 - 算术不变式：<明确全局勾稽公式，如 总目标 = 各地/各线之和，月度之和 = 年度可解释净收入，峰值 = max(月度资金占用)>
 
-【默认焦点与排序口径（防模拟缺口误导）】
-- 顶部 5 个 KPI 卡片：<基期 / 目标 / 可解释 / 差额 / 目标毛利>
-- 默认排序与首屏标题依据：<按毛利贡献 / 按资金风险 / 按确定性缺口——由汇报人拍板决定，若为模拟数据必须在顶条醒目标注“模拟数据 · 未审批”>
+【默认排序依据与核心看板指标】
+- 关键经营指标：<例如 基期 / 目标 / 可解释 / 差额 / 目标毛利>
+- 默认排序与首屏结论口径：<按毛利贡献 / 按资金风险 / 按确定性缺口——由汇报人拍板决定，防止模拟/膨胀差额劫持总标题>
 
-【四幕结构与双核心舞台】
-1. [主舞台 A｜空间经营盘子] <市场 × 业务线联动矩阵 + 单层右侧明细栏>
-   - 保留全盘（含基盘压舱石与未开展项，未开展项用斜线/破折号明确区分，不进黑名单）。
-   - 允许切换指标（未解释差额 / 目标收入 / 毛利 / 费用 / 最低投入）并点选交叉格联动更新右侧栏与第 2 幕月度曲线。
+【分幕叙事与信息主次（按因果顺序锁死）】
+1. [P0 · 核心焦点 A｜全局盘子与重心转移] <市场 × 业务线全盘分布与取舍逻辑>
+   - 保留全盘账本（含基盘压舱石与未开展项，明确区分“未开展”与“零贡献”，不进黑名单）。
+   - 重点展开 <1–3 条主攻战役> 的因果，压舱石业务保持高密度可核对口径。
 
-2. [主舞台 B｜时间资源与现金瓶颈] <12 个月资源走势图>
-   - **必须渲染为带坐标轴刻度、均值/资金上限参考线的真实 SVG 图表**（禁止用裸 `<div>` 拼柱状图），并支持联动显示当年计划收入、毛利、费用、资金占用与工时。
+2. [P0 · 核心焦点 B｜时间维度资源与资金峰值] <12 个月节奏、回款与约束上限>
+   - 重点揭示资金占用峰值、费用前置节奏与超限约束条件。
 
-3. [压缩决策区] <组合取舍（甲/乙/丙）与各地/各线关键动作摘要>
-   - 主画布仅展示高浓缩的**对比矩阵与止损/调整触发条件**；冗长的“九地尽调清单 / 五线拆解原表 / 外部证据降级清单”一律收进默认折叠的 `<details>` 审计抽屉，保证移动端与桌面端阅读节奏不塌陷。
+3. [P1 · 方案取舍与关键动作] <组合路径对比（如甲/乙/丙）与止损/触发条件>
+   - 提炼真正驱动预算与人力重配的决策分歧点。
 
-4. [静默基座] <审批红线与 R0/R1/R2 口径脚注>
-   - 明确写清缺失基线清单与分母口径边界（如区分含保费客单毛利率与品牌自身毛利率）。
+4. [P2 · 基线边界与浓缩审计参考] <审批红线、缺失基线清单与分母口径声明>
+   - 写清口径陷阱（如含保费客单毛利率 vs 品牌自身毛利率）；冗长的原始尽调明细保持浓缩，避免在体量上反客为主淹没 `P0/P1`。
 
 【强制砍除黑名单】
 - ❌ <与资源分配及经营决策无关的泛行业科普>
