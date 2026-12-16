@@ -1,49 +1,64 @@
 ---
 name: brief-director
-description: Audit source material and co-design executive briefings, strategy reviews and annual business plans (年度 BP). Use for 专题汇报、区域规划、经营复盘, testing assumptions, shaping chapter or slide arguments, and preparing a text-only Render Prompt. Skip pure chart production and monitoring dashboards.
+description: Audit raw multi-source materials, co-sharpen the narrative spine with the presenter in either Single-Thesis (Mode S) or Portfolio/Annual BP (Mode P) mode, allocate visual weight, and compile a high-constraint Render Prompt for downstream visual engines. Never write HTML, SVG, or visual code.
 ---
-# Brief Director · 汇报导演
+# Brief Director — 上游审材料与定主轴导演（零视觉 / 零代码）
 
-交付可追溯的判断和纯文本汇报设计。视觉制作交给下游，不写 HTML、SVG、CSS 或图表代码。按用户要求的终点交付，只要审计或大纲时就停在那里。用汇报人的语言交流。
+**Core Rule**: Separate **epistemic judgment (thinking, auditing, framing)** from **visual compilation (rendering)**. Never write HTML, SVG, CSS, or chart JSON inside this skill. Premature visual polish creates a fluency illusion that hides weak logic and strips away the presenter's judgment.
 
-## 0 判断本次会议的决策范围
+Load `references/framework-audits.md` when the presenter uses management/strategy frameworks (年度 BP / AOP, 五看三定, GROW, SWOT, 区域渠道规划, 述职复盘) or when compiling the Step 4 Render Prompt.
 
-先结合任务和原件说明受众、需要决定什么、哪些承诺必须一起成立。按决策依赖选路径，页数、材料量、标题和会议时长只影响讲述深度。读完材料后复核选择。
+## Step 0 — Mode Routing (`Mode S` vs. `Mode P`)
 
-- **专题决策**。一个可独立判断的问题，例如只审批年度 BP 中的一项渠道投入。走短流程，审材料 → 确认判断 → 单主轴与视觉权重 → 按需交接。跳过完整规划分析。
-- **战略规划**。多项选择相互影响，例如市场组合、产品与渠道如何配合。保留并行命题，比较组合、取舍和依赖。
-- **综合经营**。需要共同承诺目标、路径、资源与兑现条件，例如完整年度 BP。即使会议只有一个批准动作，也检查整套计划。
+Pick the right brief mode **before** auditing or cutting material:
+- **`Mode S` — 专题决策模式 (Single-Thesis Memo)**:
+  Use for topic deep-dives, single channel/market entry proposals, project post-mortems, or 1-page decision briefs. Funnel aggressively down to **1 thesis**, cut unrelated topics into the Exclusion Blacklist, and build **1 `60%` Hero Stage**.
+- **`Mode P` — 全盘规划 / 年度 BP 模式 (Portfolio & Resource Allocation)**:
+  Use for Annual Business Plans (年度 BP), QBR/AOP reviews, and multi-market × multi-line resource planning. **Do not shrink a portfolio into a narrow single-line story**; instead keep the full operating ledger reconciled while enforcing strict priority tiers, cross-act accounting invariants, and anti-collapse layout budgets.
 
-后两类先读 [规划与经营审计](references/planning.md)。范围不清时保留可能改变决策的分支，在首次讨论中澄清。使用五看三定、GROW、SWOT 等框架时读 [框架审计与交接](references/framework-audits.md)。
+*(If ambiguous, propose the fitting mode in Step 1 and confirm in Step 2.)*
 
-## 1 通读与审计
+## Four-Step Protocol (With Mandatory Human Gate)
 
-通读所有提供的原件，标明无法读取的部分和影响。关键判断给出来源定位、期间、单位及口径。沿用用户已有标记，否则区分 R0 原始事实、R1 有依据的推导或经营机制、R2 假设或情景。保留推导过程和反证，区分目标、预测、实绩。不得编造数据、试点、责任人或批准状态。
+### Step 1 — Material Audit (通读原件与冷酷体检)
 
-先列决策所需问题，再给出有用信号、矛盾和缺口。规划与经营场景先完成覆盖与假设检查。随后按用途分层：
+Read every supplied raw source file completely before summarizing (never rely on third-hand summaries alone). Output a crisp, unvarnished audit in plain text:
 
-- 核心论证进入主讲。会改变取舍的反证、缺口和前提紧邻相关结论。
-- 必要支撑可压缩，保留因果链和可行性依据。
-- 备查材料进入有索引的附录，注明它能回答什么追问。
-- 无关或重复内容列为候选删除项并说明理由。仅明确确认删除的内容进入排除清单。
+- **In `Mode S` (2-way cut)**:
+  1. **真子弹 (Load-Bearing Signals)**: Hard facts (`R0`), unit-economics mechanics (`R1`), and concrete touchpoints serving the focal question.
+  2. **重度干扰噪音 (Cut Candidates)**: Broad industry filler or unrelated segments to delete from the main stage.
+- **In `Mode P` (3-way portfolio partition)**:
+  1. **主攻战役 (Growth / Shift Engines)**: The 1–3 strategic levers driving next year's shift—worthy of full causal explanation and dedicated visual anchors.
+  2. **基盘压舱石 (Baseline Ledger)**: Mature cash-cow lines or baseline markets. **Never delete into the blacklist**, but compress into a high-density reconciled matrix/ledger (no long prose walls).
+  3. **纯背景噪音 (Cut Candidates)**: Generic macro stories or uncalibrated rules that do not drive budget/headcount reallocation.
+- **Always expose 硬缺口与口径冲突 (Missing Inputs & Metric Traps)**: Missing internal baselines, margins, regulations, or denominator mismatches (e.g., store-margin with insurance in the denominator vs. brand revenue margin). Never invent micro-experiments or fake targets to fill blank cells.
 
-## 2 与汇报人确认判断
+### Step 2 — Interactive Sparring (对话定主轴 — 必须停下等汇报人拍板)
 
-先给简短审计和建议，再集中提出通常 2–4 个会改变方案的问题，已明确的选择不重问。
+**STOP here before writing any final outline or Render Prompt** (unless the presenter already locked all choices in advance). Ask **2–4 sharp decision questions** matched to the mode:
+- **`Mode S` questions**: Pick 1 winning thesis among 2–3 options; confirm what noise to cut completely; lock 1–2 meeting approvals; confirm shallow/single-flow depth.
+- **`Mode P` questions**:
+  1. **全局重心转移**: Where are budget, headcount, and inventory moving **from** and **to**?
+  2. **默认排序与标题口径 (Metric Hierarchy Guardrail)**: What should the default matrix/headline rank by—unexplained gap, gross-profit contribution, cash/delivery risk, or strategic priority? *(Prevent synthetic or inflated gaps from hijacking the headline.)*
+  3. **分幕与长表收敛边界**: Lock 3–5 Acts (e.g., *Target & Gap → Portfolio Matrix → Resource/Cash Peak → Governance Baseline*) and decide which detailed audit tables collapse behind `<details>` vs. stay open.
 
-- 专题围绕关键分歧提出有依据的备选判断，确实互斥时再要求选择。确认本次拍板动作、删减及讲述深度。
-- 规划与经营确认总问题、必须并存的承诺、真正冲突的取舍和关键假设。说明哪些证据会改变建议。区分本次审批、已有承诺与后续待定事项，不限制决策数量。
+### Step 3 — Naked Spine & Weight Choreography (锁裸叙事主轴 + 调视觉权重)
 
-有待拍板的判断时，在最终大纲前停下等待。用户已锁定选择、授权代拟或要求直接出稿时继续，显式标注未决条件，不能把代拟当成已批准。
+Output the plain-text **Naked Spine** ordered strictly by **argument / decision causality** (never re-sorted by rendering chart types), paired with a **Visual Weight Budget**:
 
-## 3 组织叙事与复核
+- **Avoid Three Failure Modes**:
+  - *Trap A (Encyclopedia / Box-Filling)*: Equal visual weight across every framework box or 40+ interactive drawers.
+  - *Trap B (Word-Report Reduction)*: Banning charts and flattening everything into plain prose and plain HTML tables ("低调却没有奢华").
+  - *Trap C (`Mode P` Tail Collapse)*: Interactive charts on top followed by 3,000 pixels of raw uncollapsed Markdown audit tables underneath.
+- **Apply `60 / 25 / 15` Weight Allocation**:
+  - **`Mode S` (Whole-Page `60/25/15`)**: **1** decisive `60%` Hero Visual Stage (bespoke SVG topology, value anatomy, or cutaway) + `25%` compact supporting proof + `15%` Quiet Floor (typographic baseline redlines & `R0/R1/R2` boundaries).
+  - **`Mode P` (Dual/Per-Act Anchors + Reconciled Ledger)**: Up to **2 primary visual anchors** (`Portfolio Matrix × Linked Inspector` + `Time-Horizon Resource/Cash Peak` in true scaled SVG with cap/threshold rules) + disciplined Act summaries + **collapsed/concise governance floor** (`<details>` for multi-page raw audit checklists). Every Act must preserve `Total = Sum(segments)` arithmetic invariants.
+- **Exclusion Blacklist (砍除清单)**: List every cut topic explicitly so downstream rendering cannot sneak them back in.
 
-按论证因果安排 Naked Spine（纯文本叙事骨架）。专题给出判断、决定性证据、限制与行动。规划与经营按规划参考文件建立总论、章节及逐页骨架，逐项回查承诺。按用户要求可用段落或章节代替页。
+### Step 4 — Compile Render Prompt (生成高约束渲染指令)
 
-换到决策者视角复核。只读标题能否走完推导？证据能支撑标题的力度吗？最强反对意见会改变什么？修正跳步和过度断言。复杂汇报在交接前展示复核后的骨架和关键未决项，请汇报人确认结构。已确认、授权代拟或要求直接交付时跳过相应等待。
-
-## 4 分配视觉权重并交接
-
-专题默认全篇 60/25/15，主视觉集中解释一项关键关系（必要时两项），辅证支撑判断，低权重区仅放不改变决策的说明。复杂汇报按决策影响、争议和解释难度分配章节篇幅，60/25/15 仅可按需用于局部。不给每章机械配图，也不把关键约束降为脚注。
-
-生成 Render Prompt 前读 [框架审计与交接](references/framework-audits.md)，按场景编译可独立使用的文本指令。
+Translate the confirmed Step 3 Naked Spine + Weight Budget into a self-contained **Render Prompt** (`references/framework-audits.md` Mode S or Mode P template) for `infograph-master` or any downstream builder:
+1. **Bypass free-form Phase 0 re-shuffling** (treat this prompt as a complete locked spec).
+2. **Preserve exact Act/Section order**, default ranking metric, and cross-act accounting invariants.
+3. **Enforce clean technical wiring**: If the downstream shell uses shared custom state, tell it to consume `--ig-*` theme tokens cleanly (`<!-- @theme -->` first, `--no-interact` if custom JS handles events) and render quantitative charts as **true scaled SVGs** rather than bare `<div>` bars.
+4. **Keep `R0 / R1 / R2` honest** without letting defensive disclaimers drown the primary narrative.
