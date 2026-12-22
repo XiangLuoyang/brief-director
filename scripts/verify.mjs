@@ -44,8 +44,14 @@ assert.ok(
     skill.includes('30 秒人话导读') &&
     skill.includes('Auto-Fix Objective Errors') &&
     skill.includes('全按推荐') &&
-    skill.includes('empty cached values'),
-  'SKILL.md must enforce human-friendly progressive Step 2 gate and empty formula cache checks'
+    skill.includes('empty cached values') &&
+    skill.includes('Mark Handoff Codes as Internal') &&
+    skill.includes('Disqualified formulas'),
+  'SKILL.md must enforce human-friendly progressive Step 2 gate, empty formula cache checks, handoff-tag translation reminder, and Cut/P3 disambiguation'
+);
+assert.ok(
+  ref.includes('转译为自然业务用语') && ref.includes('已废除项'),
+  'framework-audits.md templates must include handoff-tag translation reminder and Cut/P3 disambiguation'
 );
 assert.ok(skill.includes('Zero Aesthetic Interference'), 'SKILL.md must enforce Zero Aesthetic Interference');
 

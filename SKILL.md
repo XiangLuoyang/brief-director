@@ -68,7 +68,9 @@ Once the presenter confirms (including `"全按推荐"`), output the plain-text 
 - **`P1` — 主轴硬核支撑 (Load-Bearing Proof)**: Compact causal mechanics, option trade-offs, and `R0/R1` evidence directly proving `P0` and driving the meeting decision.
 - **`P2` — 次要矛盾与伴生张力 (Secondary Contradictions — Visible, De-Prioritized Attention)**: Real operational tensions, local anomalies, non-core drags, or medium-term risks that stakeholders care about. **Must remain visible** (concise tension + magnitude + containment/trigger rule), **must NOT be deleted into `Cut`**, and **must NOT interrupt the `P0 → P1` causal spine or compete for headline/primary attention**.
 - **`P3` — 基盘账本与口径红线 (Baseline Ledger, Cleaned Definitions & Redlines)**: Reconciled baseline cash-cow ledgers (`Mode P`), full data-cleaning & conflict rulings (moved here cleanly so Step 2 stays readable), denominator definitions, missing-data gaps, and `R0/R1/R2` boundaries—kept accurate and compact so audit trails never drown `P0/P1`.
-- **`Cut` — 强制砍除黑名单 (Exclusion Blacklist)**: Irrelevant macro filler and non-causal noise explicitly banned from re-entering downstream output.
+- **`Cut` — 强制砍除黑名单 (Exclusion Blacklist)**: Separate two sub-cases cleanly so `Cut` never contradicts `P3` audit trails:
+  1. **Irrelevant noise** (e.g., unrelated macro filler, off-topic anecdotes): **omit everywhere** (never appear in body, notes, or `P3`).
+  2. **Disqualified formulas / unbacked prescriptions** (e.g., broken mixed-unit averages, invalid scissor formulas, unbacked `R2` budget splits): **strictly banned from `P0 / P1 / P2` narrative arguments**, but **may be cited in one concise line inside `P3` audit trail solely to record why they were rejected**.
 
 **Three Narrative Failure Modes to Block**:
 - *Encyclopedia Drift*: Giving `P0`, `P2`, and `P3` equal narrative weight so the core thesis disappears.
@@ -82,5 +84,6 @@ Once the presenter confirms (including `"全按推荐"`), output the plain-text 
 Compile the confirmed Step 3 Naked Spine + 4-Tier Attention Allocation into a clean, self-contained **Narrative Brief** (`references/framework-audits.md` Template A or Template B) for `infograph-master` or any downstream visual/presentation engine:
 1. **Lock causal sequence & per-section thesis** strictly in decision order.
 2. **Declare explicit `P0 / P1 / P2 / P3` attention roles**: Make the attention boundary between the `P0/P1` main spine and the retained-but-deprioritized `P2` secondary contradictions unmistakable in plain semantic terms.
-3. **Preserve cleaned data & factual redlines**: Include reconciled numbers, conflict rulings, `R0/R1/R2` provenance, arithmetic invariants, and the `Cut` Exclusion Blacklist.
-4. **Zero Aesthetic Interference**: Never specify visual themes, palettes, CSS tokens, HTML tags, chart/SVG types, slide layouts, or area ratios—delegate visual craft, hierarchy encoding, and interaction design 100% to the downstream visual engine.
+3. **Preserve cleaned data & factual redlines**: Include reconciled numbers, conflict rulings, `R0/R1/R2` provenance, arithmetic invariants, and the `Cut` Exclusion Blacklist (distinguishing pure noise omitted everywhere from disqualified metrics cited only in `P3` rejection notes).
+4. **Mark Handoff Codes as Internal**: Keep `Mode S/P`, `P0–P3`, `R0–R2`, and `Cut` in the brief for unambiguous machine handoff, and remind the downstream engine to translate those internal tags into natural business language for the final audience.
+5. **Zero Aesthetic Interference**: Never specify visual themes, palettes, CSS tokens, HTML tags, chart/SVG types, slide layouts, or area ratios—delegate visual craft, hierarchy encoding, and interaction design 100% to the downstream visual engine.
