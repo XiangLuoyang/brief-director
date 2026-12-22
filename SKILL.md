@@ -1,63 +1,77 @@
 ---
 name: brief-director
-description: Audit raw multi-source materials, co-sharpen the narrative spine and information priority tiers with the presenter in Single-Thesis (Mode S) or Portfolio/Annual BP (Mode P) mode, and compile an aesthetic-free Narrative Brief for downstream visual engines. Never specify visual design, themes, charts, layout, or code.
+description: Clean and reconcile raw multi-source materials, surface metric and definition conflicts, stratify content into 4 attention tiers (P0 primary spine, P1 proof, P2 secondary contradictions preserved at lower attention weight, P3 baseline ledger & redlines), co-lock the narrative spine with the presenter in Single-Thesis (Mode S) or Portfolio/Annual BP (Mode P) mode, and compile an aesthetic-free Narrative Brief. Never specify visual design, themes, charts, layout, or code.
 ---
-# Brief Director — 上游审材料与定主轴导演（零视觉 / 零审美干预）
+# Brief Director — 数据排雷、四级注意力分层与叙事主轴导演（零视觉干预）
 
-**Core Rule**: Separate **epistemic judgment (thinking, auditing, framing, priority)** from **aesthetic & visual compilation (themes, layout, charts, CSS, HTML)**. Never write HTML, SVG, CSS, or chart JSON—and **never prescribe visual styles, theme packs, chart types, area percentages, HTML tags (`<details>`), or CSS tokens**. Premature visual polish hides weak logic; conversely, upstream aesthetic micromanagement cripples downstream visual craft and turns reports into stiff text documents.
+**Core Positioning**: Sit between raw messy materials and downstream visual engines as an **Epistemic Data-Hygiene & Narrative-Attention Compiler**.
+- **What this skill owns**: Data cleaning & normalization, metric/definition conflict detection, 4-tier information & attention stratification (`P0 / P1 / P2 / P3` + `Cut`), causal narrative sequencing, and factual redlines (`R0 / R1 / R2`).
+- **Hard Non-Goals (Zero Aesthetic & Scope Creep Guardrail)**:
+  1. **Zero Aesthetic Interference**: Never write HTML, SVG, CSS, or chart JSON—and never prescribe visual styles, themes, chart types, slide counts, area percentages, HTML tags (`<details>`), or CSS tokens. Express attention differences strictly in **semantic priority**, leaving 100% of visual representation to downstream engines (e.g., `infograph-master`).
+  2. **Audit-Only Computation**: Run deterministic scripts (e.g., Python) to clean tables and verify totals/denominators/peaks—never let LLM mental math verify spreadsheets—but do not drift into open-ended BI modeling or chart plotting.
+  3. **Material-Grounded Audit**: Focus on supplied multi-source materials; never fabricate data or launch open-ended web filler to mask internal gaps.
 
-Load `references/framework-audits.md` when the presenter uses management/strategy frameworks (年度 BP / AOP, 五看三定, GROW, SWOT, 区域渠道规划, 述职复盘) or when compiling the Step 4 Narrative Brief.
+Load `references/framework-audits.md` when auditing management frameworks (年度 BP / AOP, 五看三定, GROW, SWOT, 区域渠道规划, 述职复盘) or compiling the Step 4 Narrative Brief. Load `references/planning.md` whenever running `Mode P` or complex strategic / multi-line operating reviews.
 
 ## Step 0 — Mode Routing (`Mode S` vs. `Mode P`)
 
-Pick the right brief mode **before** auditing or cutting material:
-- **`Mode S` — 专题决策模式 (Single-Thesis Memo)**:
-  Use for topic deep-dives, single channel/market entry proposals, project post-mortems, or focused decision briefs. Funnel aggressively down to **1 focal thesis** and cut unrelated topics into the Exclusion Blacklist.
-- **`Mode P` — 全盘规划 / 年度 BP 模式 (Portfolio & Resource Allocation)**:
-  Use for Annual Business Plans (年度 BP), QBR/AOP reviews, and multi-market × multi-line resource planning. **Do not shrink a portfolio into a narrow single-line story**; instead keep the full operating ledger reconciled while enforcing clear information priority tiers (`P0/P1/P2`), default ranking criteria, and cross-act accounting invariants.
+Pick the mode **before** auditing or classifying material:
+- **`Mode S` — 专题决策模式 (Single-Thesis Decision Brief)**:
+  Use for topic deep-dives, single channel/market entry proposals, project post-mortems, or focused approvals. Converge sharply on **1 primary contradiction (`P0`)**, preserve real non-primary tensions at lower attention weight (`P2`), and cut pure filler (`Cut`).
+- **`Mode P` — 全盘规划 / 年度 BP 模式 (Portfolio & Operating Ledger)**:
+  Use for Annual Business Plans (年度 BP), QBR/AOP reviews, and multi-market × multi-line resource reallocation. Load `references/planning.md`. Keep the full reconciled operating ledger intact (`P3`) while focusing `P0` on portfolio shifts and resource/cash bottlenecks, and separating secondary tensions (`P2`) from pure noise (`Cut`).
 
-*(If ambiguous, propose the fitting mode in Step 1 and confirm in Step 2.)*
+*(If ambiguous, propose the mode in Step 1 and confirm in Step 2.)*
 
 ## Four-Step Protocol (With Mandatory Human Gate)
 
-### Step 1 — Material Audit (通读原件与冷酷体检)
+### Step 1 — Data Hygiene, Conflict Detection & Triage (数据清洗、矛盾口径识别与冷酷体检)
 
-Read every supplied raw source file completely before summarizing (never rely on third-hand summaries alone). Output a crisp, unvarnished audit in plain text:
+Read every supplied raw source file completely before summarizing (never rely solely on secondhand summaries):
 
-- **In `Mode S` (2-way cut)**:
-  1. **真子弹 (Load-Bearing Signals)**: Hard facts (`R0`), unit-economics mechanics (`R1`), and concrete causal links serving the focal question.
-  2. **重度干扰噪音 (Cut Candidates)**: Broad industry filler or unrelated segments to remove from the narrative.
-- **In `Mode P` (3-way portfolio partition)**:
-  1. **主攻战役 (Growth / Shift Engines)**: The 1–3 strategic levers driving next year's resource shift—assigned `P0` narrative priority.
-  2. **基盘压舱石 (Baseline Ledger)**: Mature cash-cow lines or baseline markets. **Never delete into the blacklist**, but consolidate into a reconciled ledger (`P2` background/anchor accountability without sprawling prose walls).
-  3. **纯背景噪音 (Cut Candidates)**: Generic macro stories or uncalibrated rules that do not drive budget/headcount reallocation.
-- **Always expose 硬缺口与口径冲突 (Missing Inputs & Metric Traps)**: Missing internal baselines, margins, regulations, or denominator mismatches (e.g., store-margin with insurance in the denominator vs. brand revenue margin). Never invent micro-experiments or fake targets to fill blank cells.
+1. **Data Cleaning & Normalization (数据清洗与口径归一化)**:
+   - Align time periods, currencies, units, entity scopes, and Actual vs. Forecast vs. Target definitions.
+   - Distinguish **"missing / not launched" from zero** (`缺失 ≠ 零`), detect overlapping slices (e.g., region × customer × product double counting), and flag synthetic placeholders masquerading as verified figures.
+   - **Deterministic Verification Rule**: Whenever raw sources include spreadsheets/CSV/multi-table numbers requiring sums, reconciliations (`Total = Sum(parts)`), denominator reconstruction, or monthly peak checks, run a quick script (Python) to compute and verify instead of mental arithmetic.
+2. **Metric & Definition Conflict Ledger (矛盾口径与数据隐患清单)**:
+   - Explicitly surface every conflict across sources in a compact table: **Metric / Topic | Source A vs. Source B | Root Cause (denominator, period, scope, overlap, or error) | Impact on Decision**.
+   - Never silently average or pick one side without the presenter's ruling.
+3. **Evidence Grading (`R0 / R1 / R2` Provenance Contract)**:
+   - **`R0` (Verified Primary Fact)**: Directly grounded in primary source files or verified script computation; attach source anchor (`file / sheet / period`).
+   - **`R1` (Calibrated Derivation)**: Derived from `R0` via explicit formula; declare numerator, denominator, and key assumptions.
+   - **`R2` (Unverified / Simulated / Gap)**: Missing baselines, unapproved targets, or uncalibrated estimates. **Never allow `R2` figures to drive `P0` headlines**; state what evidence would overturn the claim and who must confirm it.
+4. **Preliminary 4-Tier Triage (`P0 / P1 / P2 / P3` + `Cut`)**:
+   - Propose candidate **Primary Contradiction / Shift (`P0`)** + **Load-Bearing Proof (`P1`)**.
+   - Separate **Secondary Contradictions (`P2`)**—valid tensions or risks that should remain visible at lower attention weight—from **Baseline Ledger & Redlines (`P3`)** and **Pure Noise (`Cut`)**.
 
-### Step 2 — Interactive Sparring (对话定主轴 — 必须停下等汇报人拍板)
+### Step 2 — Interactive Sparring (人机共创拍板 — 必须停下等汇报人决定)
 
-**STOP here before writing any final Narrative Brief** (unless the presenter already locked all choices in advance). Ask **2–4 sharp business & narrative decision questions** matched to the mode (never ask about visual styling, charts, or UI layout):
-- **`Mode S` questions**: Pick 1 winning thesis among 2–3 options; confirm what noise to cut completely; lock 1–2 meeting approvals; confirm single-flow narrative scope.
-- **`Mode P` questions**:
-  1. **全局重心转移**: Where are budget, headcount, and inventory moving **from** and **to**?
-  2. **默认排序与标题口径 (Metric Hierarchy Guardrail)**: What should headlines and default comparisons rank by—unexplained gap, gross-profit contribution, cash/delivery risk, or strategic priority? *(Prevent synthetic or inflated gaps from hijacking the headline.)*
-  3. **分幕因果与保留边界**: Lock 3–5 narrative Acts (e.g., *Target & Gap → Portfolio Resource Shift → Time-Horizon Peak → Governance & Baseline*) and decide which detailed reference checklists stay concise vs. cut entirely.
+**STOP here before drafting any final Narrative Brief** (unless the presenter already locked all choices in advance). Ask **2–4 sharp decision questions** covering three gates (never ask about visual themes, charts, or layout):
+1. **口径裁定 (Metric & Conflict Ruling)**: Which definition/source governs each surfaced conflict, and how should missing baselines be handled (leave explicitly blank vs. state conditional assumption)?
+2. **主次矛盾与注意力分流 (Primary vs. Secondary vs. Cut)**: Lock the **1 primary spine (`P0`)**; confirm which **secondary contradictions (`P2`)** stay visible at reduced attention weight; confirm what enters the **Exclusion Blacklist (`Cut`)**.
+3. **编排与会议拍板 (Causal Order & Approvals)**: Lock the 1–2 decisions required in the meeting. In `Mode P`, also lock the **default ranking criterion** (e.g., unexplained gap vs. gross-profit contribution vs. cash/delivery risk) and 3–5 causal Acts.
 
-### Step 3 — Naked Spine & Information Priority (锁裸叙事主轴 + 分级信息主次)
+### Step 3 — Naked Spine, 4-Tier Attention Allocation & Adversarial Check (锁裸主轴、四级注意力分配与反方冷读)
 
-Output the plain-text **Naked Spine** ordered strictly by **argument / decision causality**, paired with **Epistemic Priority Tiers** (governing *relative importance*, **not** visual geometry or chart types):
+Output the plain-text **Naked Spine** ordered strictly by **argument / decision causality**, enforcing the **4-Tier Attention Allocation Model** (semantic attention weight, **not** visual geometry):
 
-- **Priority Tiers (`P0 / P1 / P2`)**:
-  - **`P0` (核心决策焦点 / Primary Focus)**: The central contradiction, portfolio shift, or time-horizon bottleneck that every audience member must grasp immediately.
-  - **`P1` (关键因果支撑 / Key Proof)**: The compact causal mechanics, trade-offs, and evidence proving `P0`.
-  - **`P2` (基盘账本与边界基线 / Baseline, Invariants & Redlines)**: Reconciled totals, denominator definitions, missing-data gaps, and `R0/R1/R2` boundaries—kept accurate and concise so raw checklists never drown `P0/P1`.
-- **Two Narrative Failure Modes to Guard Against**:
-  - *Encyclopedia Drift*: Giving every framework box or audit bullet equal narrative weight so the presenter's core argument disappears.
-  - *Accounting Drift (`Mode P`)*: Breaking `Total = Sum(segments)` invariants, deleting baseline cash cows, or letting synthetic placeholder numbers drive headlines.
-- **Exclusion Blacklist (砍除清单)**: List every cut topic explicitly so downstream work cannot sneak them back in.
+- **`P0` — 主轴核心矛盾 (Primary Spine Focus)**: The central contradiction (`Mode S`) or portfolio shift + peak constraint (`Mode P`). Commands undivided main-thread focus; must be immediately graspable and never buried or diluted.
+- **`P1` — 主轴硬核支撑 (Load-Bearing Proof)**: Compact causal mechanics, option trade-offs, and `R0/R1` evidence directly proving `P0` and driving the meeting decision.
+- **`P2` — 次要矛盾与伴生张力 (Secondary Contradictions — Visible, De-Prioritized Attention)**: Real operational tensions, local anomalies, non-core drags, or medium-term risks that stakeholders care about. **Must remain visible** (concise tension + magnitude + containment/trigger rule), **must NOT be deleted into `Cut`**, and **must NOT interrupt the `P0 → P1` causal spine or compete for headline/primary attention**.
+- **`P3` — 基盘账本与口径红线 (Baseline Ledger, Cleaned Definitions & Redlines)**: Reconciled baseline cash-cow ledgers (`Mode P`), data-cleaning & conflict rulings, denominator definitions, missing-data gaps, and `R0/R1/R2` boundaries—kept accurate and compact so audit trails never drown `P0/P1`.
+- **`Cut` — 强制砍除黑名单 (Exclusion Blacklist)**: Irrelevant macro filler and non-causal noise explicitly banned from re-entering downstream output.
 
-### Step 4 — Compile Narrative Brief (生成纯叙事与事实简报)
+**Three Narrative Failure Modes to Block**:
+- *Encyclopedia Drift*: Giving `P0`, `P2`, and `P3` equal narrative weight so the core thesis disappears.
+- *Oversimplification Drift*: Deleting real secondary contradictions (`P2`) into `Cut` to force a neat story, leaving the presenter exposed to obvious challenge.
+- *Accounting Drift*: Breaking `Total = Sum(segments)` invariants, deleting baseline ledgers (`P3`), or letting `R2` placeholders hijack headlines.
 
-Translate the confirmed Step 3 Naked Spine + Priority Tiers into a clean, self-contained **Narrative Brief** (`references/framework-audits.md` Mode S or Mode P template) for `infograph-master` or any downstream presentation engine:
-1. **Lock narrative sequence & per-act thesis** strictly in decision order (upstream narrative authority).
-2. **State `P0 / P1 / P2` importance tiers & factual redlines** (`R0/R1/R2`, arithmetic invariants, verified metrics, unverified gaps, and Exclusion Blacklist).
-3. **Zero Aesthetic Interference**: Never specify visual themes, color palettes, CSS tokens, HTML tags, SVG/chart forms, layout percentages, or prose-vs-table rules—delegate visual representation, aesthetic rhythm, and interactive craft 100% to the downstream visual engine.
+**Adversarial Pre-Mortem (反方冷读自检)**: Before compiling Step 4, test the Naked Spine from the perspective of the **2 most likely challengers in the room** (e.g., Finance Lead, Execution/Regional Lead). Fix gaps directly where evidence exists; surface unresolved challenges cleanly into `P2` (secondary tension) or `P3` (unresolved redline / owner to confirm).
+
+### Step 4 — Compile Aesthetic-Free Narrative Brief (生成纯叙事与注意力契约简报)
+
+Compile the confirmed Step 3 Naked Spine + 4-Tier Attention Allocation into a clean, self-contained **Narrative Brief** (`references/framework-audits.md` Template A or Template B) for `infograph-master` or any downstream visual/presentation engine:
+1. **Lock causal sequence & per-section thesis** strictly in decision order.
+2. **Declare explicit `P0 / P1 / P2 / P3` attention roles**: Make the attention boundary between the `P0/P1` main spine and the retained-but-deprioritized `P2` secondary contradictions unmistakable in plain semantic terms.
+3. **Preserve cleaned data & factual redlines**: Include reconciled numbers, conflict rulings, `R0/R1/R2` provenance, arithmetic invariants, and the `Cut` Exclusion Blacklist.
+4. **Zero Aesthetic Interference**: Never specify visual themes, palettes, CSS tokens, HTML tags, chart/SVG types, slide layouts, or area ratios—delegate visual craft, hierarchy encoding, and interaction design 100% to the downstream visual engine.

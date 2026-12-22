@@ -1,29 +1,59 @@
 # brief-director
 
-**An upstream, zero-visual Agent Skill for auditing messy source materials, co-sharpening a narrative spine and information priority tiers (`P0/P1/P2`) with the presenter, and compiling aesthetic-free Narrative Briefs without dictating themes, charts, or layout.**
+**An upstream, zero-visual Agent Skill for cleaning multi-source materials, surfacing metric/definition conflicts, stratifying content into 4 semantic attention tiers (`P0/P1/P2/P3` + `Cut`), co-locking the narrative spine with the presenter, and keeping secondary contradictions visible at lower attention weight—without dictating themes, charts, or layout.**
 
-**先审材料、定主轴、分主次，再交给下游做视觉审美。** 一个刻意“不写 HTML、不画图、也不干预视觉审美”的上游汇报导演 Skill，支持 **专题决策（Mode S）** 与 **年度 BP / 经营盘子（Mode P）** 双模式：把思考权和叙事主轴锁死在汇报人手里，同时把视觉世界、图表隐喻、版式节奏和工程实现 100% 还给下游视觉引擎（例如 `infograph-master`）。
+**数据清洗排雷、抓出矛盾口径、四级注意力分层、共创锁死主轴——次要矛盾同样透明呈现，但与主轴严格拉开注意力梯度，视觉审美 100% 还给下游。**
 
 ---
 
-## Dual-Mode Design / 双模式分工（管叙事与事实，不管审美与排版）
+## Positioning / 生态定位（管数据排雷与注意力主轴，不管视觉排版）
 
-1. **`Mode S` — 专题决策模式 (Single-Thesis Memo)**  
-   - **适用**：专题洞察、渠道突围、单一立项、项目复盘、决策简报。  
-   - **做法**：漏斗收敛——立 1 个核心论断 + 狠心砍除无关噪音 + 明确 `P0 / P1 / P2` 信息主次与 `R0/R1/R2` 事实边界（不指定视觉主题、图表形式或面积比例）。
-2. **`Mode P` — 年度 BP / 经营盘子模式 (Portfolio & Resource Allocation)**  
+```text
+Layer 1: BI / SQL / EDA       → 把脏数据算出来（knowledge-work-plugins/data, dbt, K-Dense）
+Layer 2: Deep Research        → 外部搜证与尽调（deep-research-skill, due-diligence）
+Layer 3: ★ brief-director ★   → 清洗多源材料、抓矛盾口径、定四级注意力分级（P0/P1/P2/P3）、锁叙事主轴
+Layer 4: Visual / Slide Engine → 视觉主题、图表隐喻、版式节奏与交互实现（infograph-master, pptx 等）
+```
+
+`brief-director` 专治复杂业务汇报里最常见的三种失真：
+1. **百科全书式平铺（Encyclopedia Drift）**：所有事实和次要问题等权展开，听完不知道要拍板什么；
+2. **暴力一刀切失真（Oversimplification Drift）**：为了单主轴好看把真实的次要矛盾直接砍掉，上会即被财务/一线掀桌；
+3. **账本失守（Accounting Drift）**：破 `Total = Sum(parts)` 勾稽、删掉现金牛压舱石、拿未核实模拟数（`R2`）劫持总标题。
+
+---
+
+## 4-Tier Attention Allocation Model / 四级内容与注意力分级
+
+用**语义注意力权重**（而非面积比例、HTML 标签或图表规定）区分主次，既守住零视觉边界，又确保下游引擎一眼读懂信息重心：
+
+| Tier | Role / 角色 | Attention Rule / 注意力与呈现契约 |
+|---|---|---|
+| **`P0`** | **主轴核心矛盾 (Primary Spine Focus)** | 全场唯一/核心叙事重心（`Mode S` 核心论断；`Mode P` 资源重心转移与峰值瓶颈），占主叙事流绝对焦点 |
+| **`P1`** | **主轴硬核支撑 (Load-Bearing Proof)** | 直接证明 `P0` 成立的因果机制、方案取舍与 `R0/R1` 量化证据，紧贴主轴推进拍板 |
+| **`P2`** | **次要矛盾与伴生张力 (Secondary Contradictions)** | **真实存在、严禁删进黑名单**的局部异常、非核心拖累或执行摩擦；必须显式交代（矛盾 + 量级 + 触发条件），但**严格降权、不打断 `P0→P1` 主轴、不抢首屏/标题焦点** |
+| **`P3`** | **基盘账本与口径红线 (Baseline Ledger & Redlines)** | 全盘压舱石账本（保勾稽、明确 `缺失 ≠ 零`）、数据清洗与口径冲突裁定记录、分母定义、`R0/R1/R2` 边界与反方质询底线 |
+| **`Cut`** | **强制砍除黑名单 (Exclusion Blacklist)** | 与决策无因果关联的泛行业科普与重复噪音，严禁下游偷偷塞回 |
+
+---
+
+## Dual-Mode Design / 双模式分工
+
+1. **`Mode S` — 专题决策模式 (Single-Thesis Decision Brief)**  
+   - **适用**：专题洞察、渠道/市场切入立项、项目复盘、单一决策简报。  
+   - **做法**：数据清洗排雷 → 聚焦 1 个核心矛盾（`P0`）+ 因果支撑（`P1`）+ 降权保留次要矛盾（`P2`）+ 口径边界（`P3`）+ 砍除噪音（`Cut`）。
+2. **`Mode P` — 全盘规划 / 年度 BP 模式 (Portfolio & Operating Ledger)**  
    - **适用**：年度 BP、QBR/AOP、多区域 × 多业务线资源重配联审。  
-   - **做法**：**三分法分仓**（主攻战役设 `P0` / 基盘压舱石保账本设为 `P2` 浓缩口径、不砍进黑名单 / 纯背景噪音砍除）+ 锁定默认排序口径与跨幕勾稽不变式。
+   - **做法**：自动加载 [references/planning.md](references/planning.md) 的综合经营 5 维核对（基线→目标、增长→收益、选择→资源、行动→兑现、压力测试），以确定性脚本验算勾稽不变式，锁定主攻战役与资金峰值（`P0`）、方案取舍（`P1`）、次要经营张力（`P2`）与完整压舱石账本（`P3`）。
 
 ---
 
 ## Four-Step Protocol / 四步工作流
 
-0. **Step 0 — Mode Routing**: Select `Mode S` (专题收敛) or `Mode P` (全盘规划).
-1. **Step 1 — Material Audit**: Read all raw sources end-to-end; separate load-bearing signals (and baseline ledgers in `Mode P`) from noise and missing inputs without fabricating filler.
-2. **Step 2 — Interactive Sparring (Mandatory Pause)**: Stop and ask 2–4 sharp business & decision questions so the presenter—not the AI—locks the thesis, cuts noise, picks ranking priority, and confirms meeting approvals.
-3. **Step 3 — Naked Spine & Priority Tiers**: Lock the plain-text spine in exact decision causality with `P0 / P1 / P2` importance tiers and factual guardrails, free of visual or UI prescriptions.
-4. **Step 4 — Compile Narrative Brief**: Output an aesthetic-free Narrative Brief (`references/framework-audits.md`) for [Infograph](https://github.com/XiangLuoyang/Infograph) (`infograph-master`) or any downstream visual/slide engine to render with full aesthetic autonomy.
+0. **Step 0 — Mode Routing**：判定 `Mode S`（专题决策）或 `Mode P`（全盘经营规划）。
+1. **Step 1 — Data Hygiene, Conflict Detection & Triage**：通读全部一手原件；统一期间/币种/实体口径并识别 `缺失 ≠ 零` 与切片重叠；对表格加总与口径勾稽强制用确定性脚本（Python）验算而非 LLM 心算；摊开《矛盾口径与数据隐患清单》，标注 `R0/R1/R2` 证据锚点并提出四级初分建议。
+2. **Step 2 — Interactive Sparring（强制停顿拍板门）**：必须停下并围绕三道闸门向汇报人发问——① 冲突口径裁定；② `P0` 主轴、`P2` 保留降权次要矛盾与 `Cut` 黑名单分流；③ 叙事因果、默认排序口径与会议拍板项。
+3. **Step 3 — Naked Spine, 4-Tier Attention Allocation & Adversarial Pre-Mortem**：锁死纯文本因果主轴与四级注意力权重，并用财务/执行反方视角做一次冷读压力测试。
+4. **Step 4 — Compile Aesthetic-Free Narrative Brief**：按 [references/framework-audits.md](references/framework-audits.md) 模板编译零视觉 Narrative Brief，交付给 [Infograph](https://github.com/XiangLuoyang/Infograph) (`infograph-master`) 或任意下游视觉/演示引擎自由发挥审美。
 
 ---
 
@@ -31,12 +61,13 @@
 
 ```text
 brief-director/
-├── SKILL.md                        # Dual-mode (Mode S / Mode P) epistemic director protocol
+├── SKILL.md                        # Epistemic data-hygiene, 4-tier attention & narrative compiler protocol
 ├── references/
-│   └── framework-audits.md         # Framework hygiene rules & Mode S / Mode P Narrative Brief templates
+│   ├── framework-audits.md         # Framework hygiene rules, 4-tier attention rules & Mode S/P Brief templates
+│   └── planning.md                 # Mode P deep operating reconciliation (5-way checks & adversarial pre-mortem)
 ├── scripts/
 │   ├── install-local.mjs           # Symlinks brief-director across local agent harnesses
-│   └── verify.mjs                  # Skill discovery & boundary smoke test
+│   └── verify.mjs                  # Skill discovery, 4-tier contract & zero-visual boundary smoke test
 ├── package.json
 └── LICENSE
 ```

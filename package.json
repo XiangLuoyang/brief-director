@@ -4,7 +4,7 @@
   "license": "GPL-3.0-only",
   "private": false,
   "type": "module",
-  "description": "Audit evidence, test strategic assumptions and plan executive briefs, strategy reviews and annual business plans before rendering.",
+  "description": "Upstream zero-visual skill for multi-source data cleaning, metric conflict detection, 4-tier narrative attention stratification (P0/P1/P2/P3 + Cut), and executive brief compilation.",
   "engines": {
     "node": ">=18.0.0"
   },
