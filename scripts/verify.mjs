@@ -39,6 +39,14 @@ assert.ok(
   skill.includes('R0 / R1 / R2') && skill.includes('Adversarial Pre-Mortem'),
   'SKILL.md must define R0/R1/R2 provenance and adversarial pre-mortem'
 );
+assert.ok(
+  skill.includes('Human-Friendly Progressive Gate') &&
+    skill.includes('30 秒人话导读') &&
+    skill.includes('Auto-Fix Objective Errors') &&
+    skill.includes('全按推荐') &&
+    skill.includes('empty cached values'),
+  'SKILL.md must enforce human-friendly progressive Step 2 gate and empty formula cache checks'
+);
 assert.ok(skill.includes('Zero Aesthetic Interference'), 'SKILL.md must enforce Zero Aesthetic Interference');
 
 // Templates & 4-tier alignment in framework-audits.md

@@ -49,9 +49,9 @@ Layer 4: Visual / Slide Engine → 视觉主题、图表隐喻、版式节奏与
 
 ## Four-Step Protocol / 四步工作流
 
-0. **Step 0 — Mode Routing**：判定 `Mode S`（专题决策）或 `Mode P`（全盘经营规划）。
-1. **Step 1 — Data Hygiene, Conflict Detection & Triage**：通读全部一手原件；统一期间/币种/实体口径并识别 `缺失 ≠ 零` 与切片重叠；对表格加总与口径勾稽强制用确定性脚本（Python）验算而非 LLM 心算；摊开《矛盾口径与数据隐患清单》，标注 `R0/R1/R2` 证据锚点并提出四级初分建议。
-2. **Step 2 — Interactive Sparring（强制停顿拍板门）**：必须停下并围绕三道闸门向汇报人发问——① 冲突口径裁定；② `P0` 主轴、`P2` 保留降权次要矛盾与 `Cut` 黑名单分流；③ 叙事因果、默认排序口径与会议拍板项。
+0. **Step 0 — Mode Routing（后台静默初判）**：判定 `Mode S`（专题决策）或 `Mode P`（全盘经营规划），存在歧义时放进 Step 2 供一键确认。
+1. **Step 1 — Backend Data Hygiene, Conflict Detection & Triage（后台冷酷排雷）**：通读全部一手原件；统一期间/币种/实体口径并识别 `缺失 ≠ 零` 与切片重叠；对表格公式与勾稽强制用确定性脚本（Python）验算（同时检查空公式缓存）；在后台建立矛盾清单、`R0/R1/R2` 证据锚点与四级初分——客观数据 bug 自动生成安全默认修复，不甩锅给人做技术考试。
+2. **Step 2 — Human-Friendly Progressive Gate（先译后问、少问真问题）**：假设汇报人未熟读原件，分三层沟通——① **30 秒人话导读**（零黑话讲清材料在说啥、最大缺口）；② **已默认排雷的客观问题**（一句话报备，完整验算表按需展开并沉淀进 `P3`）；③ **≤ 3 道纯业务拍板选择题**（A/B 选项 + `[推荐]` 默认 + 一句话后果，允许回复「全按推荐」秒过门禁）。
 3. **Step 3 — Naked Spine, 4-Tier Attention Allocation & Adversarial Pre-Mortem**：锁死纯文本因果主轴与四级注意力权重，并用财务/执行反方视角做一次冷读压力测试。
 4. **Step 4 — Compile Aesthetic-Free Narrative Brief**：按 [references/framework-audits.md](references/framework-audits.md) 模板编译零视觉 Narrative Brief，交付给 [Infograph](https://github.com/XiangLuoyang/Infograph) (`infograph-master`) 或任意下游视觉/演示引擎自由发挥审美。
 

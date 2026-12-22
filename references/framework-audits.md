@@ -17,12 +17,13 @@ Load this reference during Step 0–4 of `brief-director` to enforce data/confli
 
 ## 2. Pre-Compilation Hygiene Checklist (Before Step 4)
 
-Before compiling Step 4, verify five epistemic checks (zero visual prescriptions):
-1. **Cleaned & Reconciled Numbers**: Have messy units, periods, duplicates, and conflicting definitions been normalized and script-verified (`Total = Sum(parts)` where applicable), with conflicts explicitly ruled on by the presenter?
-2. **Unmistakable `P0` Spine**: Can an executive state the primary contradiction (`Mode S`) or portfolio shift + peak bottleneck (`Mode P`) in one sentence?
-3. **Secondary Contradictions Visible Yet Bounded (`P2`)**: Are real secondary tensions preserved (not falsely cut into `Cut`) while clearly separated in semantic attention weight so they never interrupt `P0 → P1` or hijack headlines?
-4. **Honest `P3` Baseline & `R0/R1/R2` Provenance**: Are `R0` anchored facts, `R1` calibrated derivations, `R2` unverified gaps, and denominator definitions declared concisely in `P3` without drowning `P0/P1`?
-5. **Adversarial Survival**: Did the Naked Spine pass a quick cold-read stress test from Finance and Execution challenger perspectives?
+Before compiling Step 4, verify six epistemic & UX checks (zero visual prescriptions):
+1. **Cleaned & Reconciled Numbers**: Have messy units, periods, duplicates, empty Excel formula caches, and conflicting definitions been normalized and script-verified (`Total = Sum(parts)` where applicable)?
+2. **Human-Friendly Step 2 Completed**: Did Step 2 orient a non-expert presenter in plain language (30-second gist, auto-fixed objective bugs summarized concisely, `≤ 3` jargon-free A/B choice questions with `[推荐]` defaults) instead of dumping an audit-code exam?
+3. **Unmistakable `P0` Spine**: Can an executive state the primary contradiction (`Mode S`) or portfolio shift + peak bottleneck (`Mode P`) in one sentence?
+4. **Secondary Contradictions Visible Yet Bounded (`P2`)**: Are real secondary tensions preserved (not falsely cut into `Cut`) while clearly separated in semantic attention weight so they never interrupt `P0 → P1` or hijack headlines?
+5. **Honest `P3` Baseline & `R0/R1/R2` Provenance**: Are full conflict rulings, `R0` anchored facts, `R1` calibrated derivations, `R2` unverified gaps, and denominator definitions declared concisely in `P3` without drowning `P0/P1`?
+6. **Adversarial Survival**: Did the Naked Spine pass a quick cold-read stress test from Finance and Execution challenger perspectives?
 
 ## 3. Aesthetic-Free Narrative Brief Templates (4-Tier Attention Model)
 
